@@ -9,6 +9,8 @@ tags:
 category: posts
 ---
 
+## My Devout Romanian Roommates
+
 When I returned to the dormitory, the rest of my roommates were already there. Apart from me, all five people in the room were Romanian. The man sleeping next to me looked like the youngest of them and was also one of the few who spoke English. Perhaps because Chinese visitors are so rare here, he soon struck up a conversation with me.
 
 The first thing he asked was what religion I followed. I said that I had no religious beliefs. He looked visibly surprised and turned to exchange a glance with the friend beside him. They seemed to find it difficult to imagine what it meant for someone to have no faith at all. It was also the first time I clearly felt that, in a deeply religious place, having “no religion” might not seem nearly as natural as it does in China.
@@ -49,6 +51,8 @@ Eventually, to make my presence sound a little more legitimate, I improvised a s
 
 At the end of the conversation, he asked whether I would attend morning prayer at four the next day. Naturally, I agreed immediately. After talking for so long, telling him that I was interested in Orthodoxy, and even claiming that my family had been influenced by the Russian Orthodox Church, saying that I could not get up at four in the morning would have been rather difficult to justify 🤣
 
+## Morning Prayers at Four
+
 ![Four o’clock the next morning](https://raw.githubusercontent.com/Jiaaming/blogImage/main/pic/9A6BDEBF-C1DE-4081-ACA9-29FBC2878FF1_1_105_c.jpeg)
 
 At around four the next morning, the Romanians in the room did indeed wake up on time. I had gone to bed at about ten the previous night, so by then I woke more or less naturally. After washing up quickly, I followed them downstairs.
@@ -72,6 +76,8 @@ Photography was not allowed inside the church, so I have no images from this par
 I stayed inside for nearly two hours. At around five thirty or six, I finally became too sleepy and returned to the dormitory. By then, the sky was beginning to brighten.
 
 ![Sunrise at six in the morning](https://raw.githubusercontent.com/Jiaaming/blogImage/main/pic/DDBE6CFC-4ADF-400D-9B79-0DA23435F61E_1_105_c.jpeg)
+
+## Hitching a Ride
 
 Breakfast would be served rather late, and I still needed to reach the next monastery. Monasteries on Mount Athos generally expect pilgrims to arrive fairly early in the afternoon; some explicitly require arrival before two, since Vespers and the internal evening schedule begin afterward. I was also planning to travel entirely on foot, so I did not want to lose too much time.
 
@@ -106,6 +112,8 @@ After driving for a little over half an hour, he dropped me at a fork in the roa
 Before he left, I thanked him. Since a minibus ride on the mountain cost about five euros, I took out a five-euro note and tried to give it to him. The moment he saw it, he waved his hands and refused to accept it no matter how much I insisted.
 
 It suddenly occurred to me that the gesture made me look as though I were trying to corrupt the theocratic society of Mount Athos with capitalism 🤣. Naturally, I failed to give him the money. I waved goodbye, he drove away, and I continued toward Pantokrator with my backpack.
+
+## Onward to Pantokrator Monastery
 
 ![A skete with a red pyramidal roof, in a characteristically Orthodox and Russian style; I did not encounter a single person inside](https://raw.githubusercontent.com/Jiaaming/blogImage/main/pic/AEB4D077-E26A-469E-AE91-703F7A72E5C0_1_105_c.jpeg)
 
