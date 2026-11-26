@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const PostRow = ({ post }) => (
-  <Link
+  <Link reloadDocument
     to={`/posts/${post.id}`}
     className="block w-full text-left py-4 dotted-row focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
   >

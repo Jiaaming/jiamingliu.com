@@ -19,7 +19,7 @@ const About = () => {
       <div className="flex flex-col items-start">
         <div className="w-24 h-24 rounded-full overflow-hidden border border-border bg-white">
           <img
-            src="avatar.jpg"
+            src="/avatar.jpg"
             alt={labels.about.avatarAlt}
             className="w-full h-full object-cover"
           />

@@ -1,29 +1,26 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Shell from './layouts/Shell'
 import About from './pages/About'
 import PostList from './pages/PostList'
 import PostDetail from './pages/PostDetail'
 import Tags from './pages/Tags'
-import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, SUPPORTED_LOCALES, translations } from './i18n'
+import { DEFAULT_LOCALE, translations } from './i18n'
 import { postsByLocale } from './data/posts'
+import { getMetadata } from './seo'
 
-const getInitialLocale = () => {
-  if (typeof window === 'undefined') {
-    return DEFAULT_LOCALE
-  }
-
-  const storedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY)
-  return SUPPORTED_LOCALES.includes(storedLocale) ? storedLocale : DEFAULT_LOCALE
-}
-
-function App() {
-  const [locale, setLocale] = useState(getInitialLocale)
-
+function App({ locale = DEFAULT_LOCALE }) {
+  const location = useLocation()
   useEffect(() => {
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale)
     document.documentElement.lang = locale
-  }, [locale])
+    const metadata = getMetadata(location.pathname, locale)
+    document.title = metadata.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', metadata.url)
+    for (const key of ['title', 'description', 'url']) {
+      document.querySelector(`meta[property="og:${key}"]`)?.setAttribute('content', metadata[key])
+    }
+  }, [locale, location.pathname])
 
   const labels = translations[locale]
 
@@ -41,14 +38,14 @@ function App() {
     <Routes>
       <Route
         path="/"
-        element={<Shell posts={orderedPosts} locale={locale} onLocaleChange={setLocale} labels={labels} />}
+        element={<Shell posts={orderedPosts} locale={locale} labels={labels} />}
       >
         <Route index element={<About />} />
         <Route path="posts" element={<PostList posts={orderedPosts} />} />
         <Route path="tags" element={<Tags />} />
         <Route path="posts/:postId" element={<PostDetail />} />
         <Route path="about" element={<Navigate to="/" replace />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<p>{locale === 'en' ? 'Page not found.' : '页面未找到。'}</p>} />
       </Route>
     </Routes>
   )

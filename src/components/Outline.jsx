@@ -4,11 +4,7 @@ const Outline = ({ headings, title = 'Outline' }) => {
   const handleClick = (event, id) => {
     event.preventDefault()
 
-    const currentHash = window.location.hash 
-    const pathWithoutAnchor = currentHash.split('#').slice(0, 2).join('#') 
-
-    const newHash = `${pathWithoutAnchor}#${id}`
-    window.history.replaceState(null, '', newHash)
+    window.history.replaceState(window.history.state, '', `#${encodeURIComponent(id)}`)
 
     const target = document.getElementById(id)
     if (target) {

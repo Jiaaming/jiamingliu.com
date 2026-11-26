@@ -7,7 +7,7 @@
     "predev": "npm run import-md",
     "dev": "vite",
     "prebuild": "npm run import-md && npm run sitemap",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "import-md": "node scripts/import-md.mjs",

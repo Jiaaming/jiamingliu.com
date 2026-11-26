@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { useOutletContext, useSearchParams } from 'react-router-dom'
 import TagFilter from '../components/TagFilter'
 import PostRow from '../components/PostRow'
@@ -10,7 +10,12 @@ const SectionTitle = ({ children }) => (
 const Tags = () => {
   const { posts, labels } = useOutletContext()
   const [searchParams, setSearchParams] = useSearchParams()
-  const activeTag = searchParams.get('tag')
+  // Match the query-free static HTML during hydration, then apply the URL filter.
+  const activeTag = useSyncExternalStore(
+    () => () => {},
+    () => searchParams.get('tag'),
+    () => null,
+  )
 
   const tags = useMemo(() => {
     const counts = posts.reduce((acc, post) => {

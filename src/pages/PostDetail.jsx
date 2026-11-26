@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { useNavigate, useParams, useOutletContext } from 'react-router-dom'
+import { Link, useParams, useOutletContext } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
@@ -21,21 +21,13 @@ const buildOutline = (content) => {
 }
 
 const PostDetail = () => {
-  const navigate = useNavigate()
   const { postId } = useParams()
   const { posts, labels } = useOutletContext()
   const post = useMemo(() => posts.find((p) => p.id === postId), [posts, postId])
 
   useEffect(() => {
 
-    const fullHash = window.location.hash 
-    const hashParts = fullHash.split('#') 
-
-    // hashParts[0] = ""
-    // hashParts[1] = "/posts/2023-summary"
-    // hashParts[2] = "header" 
-
-    const anchorHash = hashParts.length > 2 ? hashParts[2] : null
+    const anchorHash = window.location.hash.slice(1)
 
     if (anchorHash) {
 
@@ -56,9 +48,9 @@ const PostDetail = () => {
     return (
       <div className="p-1 sm:p-2">
         <p className="text-sm text-muted">{labels.common.postNotFound}</p>
-        <button className="underline mt-2" onClick={() => navigate('/posts')}>
+        <Link reloadDocument className="underline mt-2" to="/posts">
           {labels.common.backToPosts}
-        </button>
+        </Link>
       </div>
     )
   }
@@ -69,9 +61,9 @@ const PostDetail = () => {
     <>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <button className="underline underline-offset-2 hover:text-accent" onClick={() => navigate('/posts')}>
+          <Link reloadDocument className="underline underline-offset-2 hover:text-accent" to="/posts">
             {labels.common.backToPosts}
-          </button>
+          </Link>
           <span aria-hidden="true">•</span>
           <span className="font-mono text-ink">{post.date}</span>
         </div>
@@ -152,6 +144,7 @@ const PostDetail = () => {
                   return <li className="text-ink">{children}</li>
                 },
                 img: ({ node, ...props }) => {
+                  if (!props.src) return null
                   const alt = node?.properties?.alt || ''
                   return (
                     <figure className="my-6 space-y-2">
