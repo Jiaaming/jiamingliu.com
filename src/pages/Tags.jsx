@@ -4,7 +4,7 @@ import TagFilter from '../components/TagFilter'
 import PostRow from '../components/PostRow'
 
 const SectionTitle = ({ children }) => (
-  <h2 className="section-heading">{children}</h2>
+  <h2 className="section-heading" aria-live="polite">{children}</h2>
 )
 
 const Tags = () => {
@@ -47,7 +47,7 @@ const Tags = () => {
       <h1 className="section-heading">{labels.nav.tags}</h1>
       <TagFilter tags={tags} activeTag={activeTag} onSelect={handleSelectTag} allLabel={labels.common.all} />
 
-      <div className="pt-4 border-t border-border">
+      <div className="pt-6 border-t border-border">
         <SectionTitle>
           {activeTag
             ? labels.tags.postsTagged(activeTag, filteredPosts.length)

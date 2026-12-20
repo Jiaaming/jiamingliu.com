@@ -11,7 +11,7 @@ const ABOUT_CONTENT = {
 }
 
 const About = () => {
-  const { locale } = useOutletContext()
+  const { locale, labels } = useOutletContext()
   const aboutContent = ABOUT_CONTENT[locale] ?? ABOUT_CONTENT.zh
 
   return (
@@ -20,7 +20,12 @@ const About = () => {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}
         components={{
-          h2: ({ children }) => <h1 className="section-heading">{children}</h1>,
+          h2: ({ children }) => (
+            <header className="flex items-center gap-4">
+              <img src="/avatar.jpg" width="56" height="56" className="rounded-full aspect-square object-cover" alt={labels.about.avatarAlt} />
+              <h1 className="section-heading">{children}</h1>
+            </header>
+          ),
           a: ({ children, ...props }) => {
             return (
               <a {...props} target="_blank" rel="noopener noreferrer">

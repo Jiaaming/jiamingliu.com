@@ -9,8 +9,7 @@ const Nav = ({ locale, labels }) => {
     <header className="masthead">
       <div className="bar">
         <Link reloadDocument to="/" className="brand">
-          <img src="/avatar.jpg" width="34" height="34" alt="" />
-          James Liu
+          Jiaming Liu
         </Link>
         <nav>
           {navItems.map(({ key, path }) => (
@@ -20,11 +19,6 @@ const Nav = ({ locale, labels }) => {
           ))}
         </nav>
         <a href={href} className="language" aria-label={labels.localeToggle.ariaLabel}>
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true">
-            <circle cx="10" cy="10" r="8.5" />
-            <ellipse cx="10" cy="10" rx="3.7" ry="8.5" />
-            <path d="M1.5 10h17" />
-          </svg>
           {labels.localeToggle.label}
         </a>
       </div>

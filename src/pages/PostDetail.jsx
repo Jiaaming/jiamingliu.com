@@ -1,10 +1,9 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { Link, useParams, useOutletContext } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import Outline from '../components/Outline'
-import Pill from '../components/Pill'
 import slugify from '../utils/slugify'
 
 const buildOutline = (content) => {
@@ -23,7 +22,10 @@ const buildOutline = (content) => {
 const PostDetail = () => {
   const { postId } = useParams()
   const { posts, labels } = useOutletContext()
-  const post = useMemo(() => posts.find((p) => p.id === postId), [posts, postId])
+  const index = posts.findIndex((p) => p.id === postId)
+  const post = posts[index]
+  const previous = posts[index + 1]
+  const next = posts[index - 1]
 
   useEffect(() => {
 
@@ -59,23 +61,25 @@ const PostDetail = () => {
 
   return (
     <>
-      <div className="space-y-4">
+      <div className="space-y-3 max-w-[660px]">
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <Link reloadDocument className="text-accent" to="/">
+          <Link reloadDocument className="hover:text-accent" to="/">
             ← {labels.common.backToPosts}
           </Link>
           <span aria-hidden="true">•</span>
           <span className="tabular-nums">{post.date}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-ink mt-2">{post.title}</h1>
+        <h1 className="post-title">{post.title}</h1>
         {post.isFallback ? (
           <p className="rounded-lg border border-border bg-panel px-3 py-2 text-sm text-muted">
             {labels.common.fallbackNotice}
           </p>
         ) : null}
-        <div className="flex flex-wrap gap-2 pb-3">
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
           {post.tags.map((tag) => (
-            <Pill key={tag}>{tag}</Pill>
+            <Link key={tag} reloadDocument to={`/tags/?tag=${encodeURIComponent(tag)}`} className="topic">
+              {tag}
+            </Link>
           ))}
         </div>
 
@@ -87,9 +91,9 @@ const PostDetail = () => {
         )}
       </div>
 
-      <div className={`grid grid-cols-1 gap-10 mt-6 ${headings.length ? 'lg:grid-cols-[minmax(0,1fr)_190px]' : 'max-w-[690px]'}`}>
-        <div className="space-y-4">
-          <div className="markdown text-base leading-7">
+      <div className={`grid grid-cols-1 gap-10 mt-6 ${headings.length ? 'lg:grid-cols-[minmax(0,1fr)_190px]' : 'max-w-[660px]'}`}>
+        <div className="min-w-0 max-w-[660px]">
+          <div className="markdown">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeHighlight]}
@@ -150,9 +154,9 @@ const PostDetail = () => {
                   if (!props.src) return null
                   const alt = node?.properties?.alt || ''
                   return (
-                    <span className="block my-6 space-y-2">
-                      <img {...props} alt={alt} className="w-full rounded-lg" />
-                      {alt ? <span className="block text-sm text-muted text-center">{alt}</span> : null}
+                    <span className="block my-8 space-y-2">
+                      <img {...props} alt={alt} className="w-full h-auto" />
+                      {alt ? <span className="block text-[13px] leading-relaxed text-muted text-center">{alt}</span> : null}
                     </span>
                   )
                 },
@@ -161,6 +165,20 @@ const PostDetail = () => {
               {post.content || post.excerpt}
             </ReactMarkdown>
           </div>
+          <nav className="adjacent">
+            {previous && (
+              <Link reloadDocument rel="prev" to={`/posts/${previous.id}/`}>
+                <span>← {labels.common.previous}</span>
+                {previous.title}
+              </Link>
+            )}
+            {next && (
+              <Link reloadDocument rel="next" to={`/posts/${next.id}/`}>
+                <span>{labels.common.next} →</span>
+                {next.title}
+              </Link>
+            )}
+          </nav>
         </div>
         <aside className="hidden lg:block sticky top-10 self-start max-h-[80vh] overflow-auto">
           <Outline headings={headings} title={labels.common.outline} />
@@ -169,7 +187,7 @@ const PostDetail = () => {
 
       <button
         type="button"
-        className="mt-12 text-sm text-accent"
+        className="mt-8 text-sm text-muted hover:text-accent"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label={labels.common.scrollToTop}
       >

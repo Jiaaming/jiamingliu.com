@@ -1,5 +1,5 @@
 const TagFilter = ({ tags, activeTag, onSelect, allLabel }) => (
-  <div className="flex flex-wrap gap-2">
+  <div className="tag-index">
     {[{ name: null }, ...tags].map(({ name, count }) => (
       <button
         key={name ?? 'all'}
@@ -8,7 +8,7 @@ const TagFilter = ({ tags, activeTag, onSelect, allLabel }) => (
         onClick={() => onSelect(name)}
       >
         {name ?? allLabel}
-        {count && <span className="text-xs ml-1">{count}</span>}
+        {count && <span className="tag-count">{count}</span>}
       </button>
     ))}
   </div>

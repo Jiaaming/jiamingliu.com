@@ -13,14 +13,14 @@ const Outline = ({ headings, title = 'Outline' }) => {
   }
 
   return (
-    <div className="text-sm text-ink space-y-2 py-2">
-      {title && <p className="font-semibold">{title}</p>}
+    <div className="text-[13px] text-muted space-y-2 py-1">
+      {title && <p className="font-medium">{title}</p>}
       <ul className="space-y-1">
         {headings.map((h) => (
           <li
             key={h.id}
             style={{ paddingLeft: `${Math.max(0, h.level - 2) * 12}px` }}
-            className="leading-6 text-ink"
+            className="leading-6"
           >
             <a
               className="text-muted hover:text-accent"
