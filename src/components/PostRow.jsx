@@ -1,17 +1,23 @@
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 
-const PostRow = ({ post }) => (
-  <Link reloadDocument
-    to={`/posts/${post.id}`}
-    className="block w-full text-left py-4 dotted-row focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-  >
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <span className="text-base text-ink hover:text-[#398cff] font-medium transition-colors duration-150">
-        {post.title}
-      </span>
-      <span className="text-sm text-muted font-mono">{post.date}</span>
-    </div>
-  </Link>
-)
+const PostRow = ({ post, shortDate }) => {
+  const { locale } = useOutletContext()
+  const date = post.date.replaceAll('.', '-')
+  const display = new Date(date).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    year: shortDate ? undefined : 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+  return (
+    <Link reloadDocument to={`/posts/${post.id}/`} className="entry">
+      <span>{post.title}</span>
+      <time dateTime={date}>{display}</time>
+      <svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true">
+        <path d="m1 1 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </Link>
+  )
+}
 
 export default PostRow

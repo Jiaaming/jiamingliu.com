@@ -1,26 +1,14 @@
 const TagFilter = ({ tags, activeTag, onSelect, allLabel }) => (
   <div className="flex flex-wrap gap-2">
-    <button
-      className={`px-3 py-1 rounded-md border text-sm transition-colors duration-150 ${
-        !activeTag
-          ? 'bg-ink text-white border-ink shadow-sm'
-          : 'border-border bg-panel text-muted hover:border-accent hover:text-accent'
-      }`}
-      onClick={() => onSelect(null)}
-    >
-      {allLabel}
-    </button>
-    {tags.map((tag) => (
+    {[{ name: null }, ...tags].map(({ name, count }) => (
       <button
-        key={tag.name}
-        className={`px-3 py-1 rounded-md border text-sm transition-colors duration-150 ${
-          activeTag === tag.name
-            ? 'bg-ink text-white border-ink shadow-sm'
-            : 'border-border bg-panel text-muted hover:border-accent hover:text-accent'
-        }`}
-        onClick={() => onSelect(tag.name)}
+        key={name ?? 'all'}
+        className="topic"
+        aria-pressed={activeTag === name}
+        onClick={() => onSelect(name)}
       >
-        {tag.name} <span className="text-xs opacity-70 ml-1">{tag.count}</span>
+        {name ?? allLabel}
+        {count && <span className="text-xs ml-1">{count}</span>}
       </button>
     ))}
   </div>

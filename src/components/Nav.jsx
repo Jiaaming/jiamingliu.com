@@ -1,56 +1,35 @@
 import { Link, useLocation } from 'react-router-dom'
 import navItems from '../config/navItems'
 
-const LanguageSwitch = ({ locale, labels, className = '' }) => {
-  const location = useLocation()
-  const href = `${locale === 'zh' ? '/en' : ''}${location.pathname}${location.search}${location.hash}`
+const Nav = ({ locale, labels }) => {
+  const { pathname, search, hash } = useLocation()
+  const activePath = pathname.startsWith('/posts') ? '/' : pathname.replace(/\/?$/, '/')
+  const href = `${locale === 'zh' ? '/en' : ''}${pathname}${search}${hash}`
   return (
-    <a href={href} className={className} aria-label={labels.localeToggle.ariaLabel}>
-      {labels.localeToggle.label}
-    </a>
+    <header className="masthead">
+      <div className="bar">
+        <Link reloadDocument to="/" className="brand">
+          <img src="/avatar.jpg" width="34" height="34" alt="" />
+          James Liu
+        </Link>
+        <nav>
+          {navItems.map(({ key, path }) => (
+            <Link reloadDocument key={key} to={path} aria-current={activePath === path ? 'page' : undefined}>
+              {labels.nav[key]}
+            </Link>
+          ))}
+        </nav>
+        <a href={href} className="language" aria-label={labels.localeToggle.ariaLabel}>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.5" />
+            <ellipse cx="10" cy="10" rx="3.7" ry="8.5" />
+            <path d="M1.5 10h17" />
+          </svg>
+          {labels.localeToggle.label}
+        </a>
+      </div>
+    </header>
   )
 }
 
-export const Sidebar = ({ currentPath, locale, labels }) => (
-  <aside className="hidden md:flex flex-col gap-2 w-32 pt-4">
-    {navItems.map((item) => {
-      const isActive = item.path === '/' ? currentPath === '/' : currentPath.startsWith(item.path)
-      return (
-        <Link reloadDocument key={item.key} to={item.path} className={`sidebar-link ${isActive ? 'active' : ''}`}>
-          {labels.nav[item.key]}
-        </Link>
-      )
-    })}
-    <LanguageSwitch
-      locale={locale}
-      labels={labels}
-      className="sidebar-link mt-2 w-fit appearance-none border-0 bg-transparent p-0 text-left cursor-pointer"
-    />
-  </aside>
-)
-
-export const MobileNav = ({ currentPath, locale, labels }) => (
-  <div className="md:hidden flex flex-wrap items-center gap-2 mb-4">
-    {navItems.map((item) => {
-      const isActive = item.path === '/' ? currentPath === '/' : currentPath.startsWith(item.path)
-      return (
-        <Link reloadDocument
-          key={item.key}
-          to={item.path}
-          className={`px-3 py-1 rounded-md border text-sm ${
-            isActive ? 'bg-ink text-white border-ink' : 'border-border bg-white text-muted'
-          }`}
-        >
-          {labels.nav[item.key]}
-        </Link>
-      )
-    })}
-    <LanguageSwitch
-      locale={locale}
-      labels={labels}
-      className="px-3 py-1 rounded-md border border-border bg-white text-sm text-muted transition-colors duration-150 hover:border-accent hover:text-accent"
-    />
-  </div>
-)
-
-export default Sidebar
+export default Nav

@@ -5,7 +5,7 @@ import { pagePath, SITE_URL } from '../src/seo.js'
 const baseUrl = (process.env.SITE_URL || SITE_URL).replace(/\/+$/, '')
 const entries = []
 for (const locale of ['zh', 'en']) {
-  for (const route of ['/', '/posts', '/tags']) entries.push({ route, locale })
+  for (const route of ['/', '/tags', '/about']) entries.push({ route, locale })
   for (const post of postsByLocale[locale]) {
     if (!post.isFallback) entries.push({ route: `/posts/${post.id}`, locale, date: post.date.replaceAll('.', '-') })
   }

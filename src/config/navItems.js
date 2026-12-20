@@ -1,7 +1,7 @@
 export const navItems = [
-  { key: 'about', path: '/' },
-  { key: 'posts', path: '/posts' },
-  { key: 'tags', path: '/tags' },
+  { key: 'posts', path: '/' },
+  { key: 'tags', path: '/tags/' },
+  { key: 'about', path: '/about/' },
 ]
 
 export default navItems

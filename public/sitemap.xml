@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.jiamingliu.com/</loc></url>
-  <url><loc>https://www.jiamingliu.com/posts/</loc></url>
   <url><loc>https://www.jiamingliu.com/tags/</loc></url>
-  <url><loc>https://www.jiamingliu.com/posts/2026-summary/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.jiamingliu.com/about/</loc></url>
   <url><loc>https://www.jiamingliu.com/posts/mount-athos-3/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://www.jiamingliu.com/posts/mount-athos-2/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://www.jiamingliu.com/posts/mount-athos-1/</loc><lastmod>2026-06-05</lastmod></url>
@@ -26,8 +25,8 @@
   <url><loc>https://www.jiamingliu.com/posts/2021-summary/</loc><lastmod>2021-12-31</lastmod></url>
   <url><loc>https://www.jiamingliu.com/posts/2020-summary/</loc><lastmod>2020-12-30</lastmod></url>
   <url><loc>https://www.jiamingliu.com/en/</loc></url>
-  <url><loc>https://www.jiamingliu.com/en/posts/</loc></url>
   <url><loc>https://www.jiamingliu.com/en/tags/</loc></url>
+  <url><loc>https://www.jiamingliu.com/en/about/</loc></url>
   <url><loc>https://www.jiamingliu.com/en/posts/mount-athos-3/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://www.jiamingliu.com/en/posts/mount-athos-2/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://www.jiamingliu.com/en/posts/mount-athos-1/</loc><lastmod>2026-06-05</lastmod></url>

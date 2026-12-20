@@ -9,11 +9,11 @@ export default {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        ink: '#2a2f36',
-        muted: '#667085',
-        panel: '#f7f8fb',
-        border: '#e2e4ea',
-        accent: '#2b4c7e',
+        ink: '#25241f',
+        muted: '#6b6860',
+        panel: '#f1efe8',
+        border: '#dfddd5',
+        accent: '#994629',
       },
       boxShadow: {
         soft: '0 15px 40px rgba(17, 24, 39, 0.08)',

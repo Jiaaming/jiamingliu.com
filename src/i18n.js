@@ -5,12 +5,12 @@ export const SUPPORTED_LOCALES = ['zh', 'en']
 export const translations = {
   zh: {
     nav: {
-      about: 'about',
-      posts: 'posts',
-      tags: 'tags',
+      about: '关于',
+      posts: '文章',
+      tags: '标签',
     },
     localeToggle: {
-      label: 'english',
+      label: 'EN',
       ariaLabel: 'Switch to English',
     },
     common: {
@@ -31,9 +31,9 @@ export const translations = {
   },
   en: {
     nav: {
-      about: 'about',
-      posts: 'posts',
-      tags: 'tags',
+      about: 'About',
+      posts: 'Writing',
+      tags: 'Tags',
     },
     localeToggle: {
       label: '中文',

@@ -8,14 +8,14 @@ const template = fs.readFileSync('dist/index.html', 'utf8')
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 let count = 0
 for (const locale of ['zh', 'en']) {
-  const routes = ['/', '/posts', '/tags', ...postsByLocale[locale].map((post) => `/posts/${post.id}`)]
+  const routes = ['/', '/posts', '/tags', '/about', ...postsByLocale[locale].map((post) => `/posts/${post.id}`)]
   for (const route of routes) {
     const metadata = getMetadata(route, locale)
     const markup = render(route, locale)
     const postId = route.startsWith('/posts/') ? route.slice('/posts/'.length) : null
     const translated = !postId || ['zh', 'en'].every((language) => postsByLocale[language].some((post) => post.id === postId && !post.isFallback))
     const canonical = locale === 'en' && !translated ? `${SITE_URL}${pagePath(route, 'zh')}` : metadata.url
-    const head = `\n<meta name="description" content="${escape(metadata.description)}" />\n<link rel="canonical" href="${canonical}" />\n${translated ? ['zh', 'en'].map((language) => `<link rel="alternate" hreflang="${language}" href="${SITE_URL}${pagePath(route, language)}" />`).join('\n') : ''}\n${['title', 'description', 'url'].map((key) => `<meta property="og:${key}" content="${escape(metadata[key])}" />`).join('\n')}\n`
+    const head = `\n<meta name="description" content="${escape(metadata.description)}" />\n<link rel="canonical" href="${canonical}" />\n${translated ? ['zh', 'en'].map((language) => `<link rel="alternate" hreflang="${language}" href="${SITE_URL}${pagePath(route === '/posts' ? '/' : route, language)}" />`).join('\n') : ''}\n${['title', 'description', 'url'].map((key) => `<meta property="og:${key}" content="${escape(metadata[key])}" />`).join('\n')}\n`
     const html = template.replace(/<html lang="[^"]*">/, `<html lang="${locale}">`).replace(/<title>.*?<\/title>/s, `<title>${escape(metadata.title)}</title>${head}`).replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
     const destination = path.join('dist', pagePath(route, locale), 'index.html')
     fs.mkdirSync(path.dirname(destination), { recursive: true })

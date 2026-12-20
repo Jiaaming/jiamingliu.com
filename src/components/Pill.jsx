@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom'
+
 const Pill = ({ children }) => (
-  <span className="px-3 py-1 rounded-md border border-border bg-panel text-sm text-muted hover:border-accent hover:text-accent transition-colors duration-150">
+  <Link reloadDocument to={`/tags/?tag=${encodeURIComponent(children)}`} className="topic">
     {children}
-  </span>
+  </Link>
 )
 
 export default Pill

@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Shell from './layouts/Shell'
 import About from './pages/About'
 import PostList from './pages/PostList'
@@ -40,11 +40,11 @@ function App({ locale = DEFAULT_LOCALE }) {
         path="/"
         element={<Shell posts={orderedPosts} locale={locale} labels={labels} />}
       >
-        <Route index element={<About />} />
-        <Route path="posts" element={<PostList posts={orderedPosts} />} />
+        <Route index element={<PostList />} />
+        <Route path="posts" element={<PostList />} />
         <Route path="tags" element={<Tags />} />
         <Route path="posts/:postId" element={<PostDetail />} />
-        <Route path="about" element={<Navigate to="/" replace />} />
+        <Route path="about" element={<About />} />
         <Route path="*" element={<p>{locale === 'en' ? 'Page not found.' : '页面未找到。'}</p>} />
       </Route>
     </Routes>

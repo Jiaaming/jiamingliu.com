@@ -48,8 +48,8 @@ const PostDetail = () => {
     return (
       <div className="p-1 sm:p-2">
         <p className="text-sm text-muted">{labels.common.postNotFound}</p>
-        <Link reloadDocument className="underline mt-2" to="/posts">
-          {labels.common.backToPosts}
+        <Link reloadDocument className="underline mt-2" to="/">
+          ← {labels.common.backToPosts}
         </Link>
       </div>
     )
@@ -61,11 +61,11 @@ const PostDetail = () => {
     <>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <Link reloadDocument className="underline underline-offset-2 hover:text-accent" to="/posts">
-            {labels.common.backToPosts}
+          <Link reloadDocument className="text-accent" to="/">
+            ← {labels.common.backToPosts}
           </Link>
           <span aria-hidden="true">•</span>
-          <span className="font-mono text-ink">{post.date}</span>
+          <span className="tabular-nums">{post.date}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-semibold text-ink mt-2">{post.title}</h1>
         {post.isFallback ? (
@@ -73,18 +73,21 @@ const PostDetail = () => {
             {labels.common.fallbackNotice}
           </p>
         ) : null}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pb-3">
           {post.tags.map((tag) => (
             <Pill key={tag}>{tag}</Pill>
           ))}
         </div>
 
-        <div className="lg:hidden">
-          <Outline headings={headings} title={labels.common.outline} />
-        </div>
+        {headings.length > 0 && (
+          <details className="lg:hidden border-y border-border py-3 text-sm">
+            <summary className="cursor-pointer">{labels.common.outline}</summary>
+            <Outline headings={headings} title={null} />
+          </details>
+        )}
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,2.5fr)_1fr] gap-8 lg:gap-12 mt-4">
+      <div className={`grid grid-cols-1 gap-10 mt-6 ${headings.length ? 'lg:grid-cols-[minmax(0,1fr)_190px]' : 'max-w-[690px]'}`}>
         <div className="space-y-4">
           <div className="markdown text-base leading-7">
             <ReactMarkdown
@@ -147,10 +150,10 @@ const PostDetail = () => {
                   if (!props.src) return null
                   const alt = node?.properties?.alt || ''
                   return (
-                    <figure className="my-6 space-y-2">
+                    <span className="block my-6 space-y-2">
                       <img {...props} alt={alt} className="w-full rounded-lg" />
-                      {alt ? <figcaption className="text-sm text-muted italic text-center">{alt}</figcaption> : null}
-                    </figure>
+                      {alt ? <span className="block text-sm text-muted text-center">{alt}</span> : null}
+                    </span>
                   )
                 },
               }}
@@ -159,14 +162,14 @@ const PostDetail = () => {
             </ReactMarkdown>
           </div>
         </div>
-        <aside className="hidden lg:block sticky top-16 self-start">
+        <aside className="hidden lg:block sticky top-10 self-start max-h-[80vh] overflow-auto">
           <Outline headings={headings} title={labels.common.outline} />
         </aside>
       </div>
 
       <button
         type="button"
-        className="fixed bottom-4 right-4 lg:right-80 md:bottom-8 inline-flex items-center gap-2 rounded-full border border-border bg-white/90 backdrop-blur px-3 py-2 text-sm text-ink shadow-soft hover:border-accent hover:text-accent transition-colors duration-150"
+        className="mt-12 text-sm text-accent"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label={labels.common.scrollToTop}
       >

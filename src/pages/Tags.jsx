@@ -4,7 +4,7 @@ import TagFilter from '../components/TagFilter'
 import PostRow from '../components/PostRow'
 
 const SectionTitle = ({ children }) => (
-  <h2 className="text-lg font-semibold text-ink">{children}</h2>
+  <h2 className="section-heading">{children}</h2>
 )
 
 const Tags = () => {
@@ -26,7 +26,7 @@ const Tags = () => {
     }, {})
     return Object.entries(counts)
       .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .sort((a, b) => b.count - a.count)
   }, [posts])
 
   const filteredPosts = useMemo(() => {
@@ -43,20 +43,17 @@ const Tags = () => {
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <div className="mt-4">
-          <TagFilter tags={tags} activeTag={activeTag} onSelect={handleSelectTag} allLabel={labels.common.all} />
-        </div>
-      </div>
+    <div className="space-y-4">
+      <h1 className="section-heading">{labels.nav.tags}</h1>
+      <TagFilter tags={tags} activeTag={activeTag} onSelect={handleSelectTag} allLabel={labels.common.all} />
 
-      <div className="p-1 sm:p-2 border-t border-border">
+      <div className="pt-4 border-t border-border">
         <SectionTitle>
           {activeTag
             ? labels.tags.postsTagged(activeTag, filteredPosts.length)
             : labels.tags.allPosts(filteredPosts.length)}
         </SectionTitle>
-        <div className="mt-4 divide-y divide-border">
+        <div className="mt-2">
           {filteredPosts.map((post) => (
             <PostRow key={post.id} post={post} />
           ))}
